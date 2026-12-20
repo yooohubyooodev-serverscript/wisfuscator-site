@@ -125,6 +125,7 @@ footer{position:relative;z-index:1;padding:56px 40px 30px;border-top:1px solid v
 .io.out i{background:var(--sun)}
 .xc{margin:0;padding:0 22px 12px;font:400 12px/1.65 "JetBrains Mono","Fira Code",monospace;color:#b8c4d3;white-space:pre-wrap;word-break:break-word;min-height:0}
 .xc.out{color:#c9d5e3}
+.xc.real{font-size:10.5px;line-height:1.6;word-break:break-all;color:#9fb3c8}
 .ex .note{padding:8px 22px 16px;margin-top:auto;border-top:1px solid rgba(195,210,228,.08)}
 .legal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:18px;background:rgba(3,5,10,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s}
 .legal.open{opacity:1;pointer-events:auto}
@@ -207,53 +208,51 @@ footer{position:relative;z-index:1;padding:56px 40px 30px;border-top:1px solid v
   <div class="head reveal">
     <div class="lab">EXAMPLES</div>
     <h2 class="ttl" data-scr>Input and output.</h2>
-    <p class="sub">A few illustrative pairs. Output is shortened and differs on every build.</p>
+    <p class="sub">Actual output from a recent build, cut short for display. Every build is different.</p>
   </div>
   <div class="ex">
     <div class="win reveal">
       <div class="wh"><i class="dt r"></i><i class="dt y"></i><i class="dt g"></i><span>snippet-01.lua</span></div>
       <h3>Greeting a player</h3>
-      <p class="sub2">Plain Lua in, protected Lua out.</p>
+      <p class="sub2">Real output from the current build.</p>
       <div class="io"><i></i>SOURCE</div>
-      <pre class="xc"><span class="k">local</span> plr = game.Players.LocalPlayer
-<span class="f">print</span>(<span class="s">"Hello, "</span> .. plr.Name)</pre>
+      <pre class="xc">local plr = game.Players.LocalPlayer
+print(<span class="s">"Hello, "</span> .. plr.Name)</pre>
       <div class="io out"><i></i>RESULT</div>
-      <pre class="xc out">return(function(a,...)local b=a[1]
-local c=a[2]for d=1,#b do c=c..
-string.char(bit32.bxor(b[d],a[3]))
-end return loadstring(c)(...)end)({...},...)</pre>
-      <div class="note">ILLUSTRATIVE EXAMPLE</div>
+      <pre class="xc out real">--!nolint DeprecatedApi
+-- Protected by kObfuscator (wisfuscator)
+return setmetatable({[9]=Vector3,nHrk=[=[5eQ:XdR+rDDC-Q9*l*0?E&lt;K#p9D3M_J|?7e6,m.{GC2tqf-QX&gt;JpMN2U@c_aU!z}~?vvjw2F94@g`Vwt-M)nWQo$$J);XIC?dtirM@P&lt;V4@OTp+g~f5,|$}JVmiPQa}6`&lt;9&lt;Ly5MoGqaz4|iwfko3)_,O?ttuu*KB!WE9%*.)-jESYUn5`w&lt;P$qii0FexX#ULihW:G:igNPomMJkRg!1,`4j&gt;-$*EM3x.($vPjeSz#HS}7QOL2J&lt;0P&gt;O`d#LdG:.g1&lt;5:ihQb(^VOg{w@#-K,z%l^$_N_7hHX …</pre>
+      <div class="note">REAL OUTPUT · 313 KB · 1 LINE · SHORTENED</div>
     </div>
     <div class="win reveal d1">
       <div class="wh"><i class="dt r"></i><i class="dt y"></i><i class="dt g"></i><span>snippet-02.lua</span></div>
       <h3>Creating a part</h3>
-      <p class="sub2">The same script runs, the source stays hidden.</p>
+      <p class="sub2">Same script runs, source stays hidden.</p>
       <div class="io"><i></i>SOURCE</div>
       <pre class="xc"><span class="k">local</span> part = Instance.new(<span class="s">"Part"</span>)
 part.Anchored = <span class="k">true</span>
 part.Parent = workspace
 <span class="f">print</span>(part.ClassName)</pre>
       <div class="io out"><i></i>RESULT</div>
-      <pre class="xc out">return(function(...)local a={[1]=...}
-local b,c=a[1],a[2]for d=1,#b do
-c=c..string.char(bit32.bxor(b[d],a[3]))end
-return loadstring(c)(...)end)(...)</pre>
-      <div class="note">ILLUSTRATIVE EXAMPLE</div>
+      <pre class="xc out real">--!nolint DeprecatedApi
+-- Protected by kObfuscator (wisfuscator)
+return setmetatable({[50]=math.floor,tGx=function(nman) local sdM,Dp,sNHv,Ht,MgA,XtbD,sgw,cf,cqX,kA,lFtP=0 local qHA,Dxs,Qb=nman[97],nman[157],nman[50] while true do if sdM&lt;=4 then if sdM&lt;=1 then if sdM&lt;=0 then if nman[56](nman[124])~=&quot;userdata&quot; and nman[56](nman[124])~=&quot;table&quot; then nman[123](&quot;&quot;) end if nman[56](nman[128])~=&quot;fun …</pre>
+      <div class="note">REAL OUTPUT · 314 KB · 1 LINE · SHORTENED</div>
     </div>
     <div class="win reveal d2">
       <div class="wh"><i class="dt r"></i><i class="dt y"></i><i class="dt g"></i><span>snippet-03.lua</span></div>
       <h3>Small helper function</h3>
-      <p class="sub2">Functions and strings are carried over intact.</p>
+      <p class="sub2">Real output from the current build.</p>
       <div class="io"><i></i>SOURCE</div>
       <pre class="xc"><span class="k">local function</span> greet(name)
   <span class="k">return</span> <span class="s">"Hi, "</span> .. name .. <span class="s">"!"</span>
 <span class="k">end</span>
 <span class="f">print</span>(greet(<span class="s">"Roblox"</span>))</pre>
       <div class="io out"><i></i>RESULT</div>
-      <pre class="xc out">return(function(a,...)local b={...}local c={}
-for d=1,#b do c[d]=bit32.bxor(b[d],a[1])end
-return loadstring(string.char(table.unpack(c)))(...)end)({...},...)</pre>
-      <div class="note">ILLUSTRATIVE EXAMPLE</div>
+      <pre class="xc out real">--!nolint DeprecatedApi
+-- Protected by kObfuscator (wisfuscator)
+return setmetatable({[17]=game,pZar={8118,35309,32884,59963,4775,3835,1195,4765,4294967291},[129]=task,[28]=loadstring or load,Nt={[0]=1,2,4,8,16,32,64,128,256,512,1024,2048,4096,8192,16384,32768,65536,131072,262144,524288,1048576,2097152,4194304,8388608,16777216,33554432,67108864,134217728,268435456,536870912,1073741824,2147483 …</pre>
+      <div class="note">REAL OUTPUT · 320 KB · 1 LINE · SHORTENED</div>
     </div>
   </div>
 </section>
