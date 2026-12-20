@@ -115,6 +115,40 @@ footer{position:relative;z-index:1;padding:56px 40px 30px;border-top:1px solid v
 @media(max-width:900px){.two{grid-template-columns:1fr}}
 @media(max-width:768px){nav,nav.scrolled{padding:12px 20px}.nav-links a:not(.nav-cta){display:none}.sec{padding:80px 20px}.mt span{font-size:20px}footer{padding:45px 20px 25px}.fi{justify-content:center;text-align:center}.fl{justify-content:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none;filter:none}}
+
+.ex{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ex .win{display:flex;flex-direction:column;height:100%}
+.ex h3{font-size:19px;font-weight:800;padding:20px 22px 6px;color:var(--ink)}
+.ex .sub2{padding:0 22px 12px;font-size:14px;color:#9eacbd}
+.io{display:flex;align-items:center;gap:8px;padding:8px 22px 4px;font-size:10.5px;font-weight:700;letter-spacing:2px;color:var(--mut)}
+.io i{width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.io.out i{background:var(--sun)}
+.xc{margin:0;padding:0 22px 12px;font:400 12px/1.65 "JetBrains Mono","Fira Code",monospace;color:#b8c4d3;white-space:pre-wrap;word-break:break-word;min-height:0}
+.xc.out{color:#c9d5e3}
+.ex .note{padding:8px 22px 16px;margin-top:auto;border-top:1px solid rgba(195,210,228,.08)}
+.legal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:18px;background:rgba(3,5,10,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s}
+.legal.open{opacity:1;pointer-events:auto}
+.lbox{width:min(820px,100%);max-height:88svh;display:flex;flex-direction:column;border-radius:22px;background:#0a0f18;border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.6);transform:translateY(16px) scale(.98);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.legal.open .lbox{transform:none}
+.lh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px 14px;border-bottom:1px solid var(--line)}
+.lh h2{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:clamp(22px,4vw,30px);font-weight:800;color:var(--ink);letter-spacing:-.5px}
+.lclose{width:36px;height:36px;flex:none;border-radius:50%;background:rgba(255,255,255,.06);color:var(--ink);font-size:17px;line-height:1;display:grid;place-items:center}
+.lclose:hover{background:rgba(255,255,255,.14)}
+.ltabs{display:flex;gap:8px;padding:14px 24px 0;flex-wrap:wrap}
+.ltab{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--mut);padding:8px 16px;border-radius:30px;font-size:12.5px;font-weight:700;transition:background .2s,color .2s,border-color .2s}
+.ltab:hover{color:#fff;border-color:rgba(195,210,228,.45)}
+.ltab.on{background:var(--ink);color:#17202b;border-color:var(--ink)}
+.lbody{padding:20px 24px 30px;overflow:auto;color:#b8c4d3;font-size:14px;line-height:1.7}
+.lbody article[hidden]{display:none}
+.lbody h3{color:var(--ink);font-size:16px;margin:22px 0 7px;font-weight:800}
+.lbody h3:first-child{margin-top:0}
+.lbody p{margin-bottom:10px}
+.lbody ul{padding-left:20px;margin-bottom:12px}
+.lbody li{margin-bottom:4px}
+.lbody .upd{font-size:11px;letter-spacing:2px;color:#6f7b8b;margin-bottom:16px}
+.lbody a{color:var(--sun);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:980px){.ex{grid-template-columns:1fr}}
+@media(max-width:768px){.legal{padding:10px}.lbox{max-height:92svh;border-radius:18px}.lh,.ltabs{padding-left:18px;padding-right:18px}.lbody{padding-left:18px;padding-right:18px}}
 </style>
 </head>
 <body>
@@ -124,7 +158,7 @@ footer{position:relative;z-index:1;padding:56px 40px 30px;border-top:1px solid v
 <nav id="nav">
   <a href="#top" class="logo"><div class="logo-mark">W</div><span>wisfuscator</span></a>
   <div class="nav-links">
-    <a href="#features">About</a><a href="#community">Community</a>
+    <a href="#features">About</a><a href="#examples">Examples</a><a href="#community">Community</a>
     <a class="nav-cta" href="https://discord.gg/GjnJDFNjKS" target="_blank" rel="noopener noreferrer">Discord <span>↗</span></a>
   </div>
 </nav>
@@ -168,6 +202,61 @@ footer{position:relative;z-index:1;padding:56px 40px 30px;border-top:1px solid v
     <div class="st reveal d2"><b>3</b><div class="card"><h3>Get it back</h3><p>Receive the obfuscated script.</p></div></div>
   </div>
 </section>
+
+<section class="sec" id="examples">
+  <div class="head reveal">
+    <div class="lab">EXAMPLES</div>
+    <h2 class="ttl" data-scr>Input and output.</h2>
+    <p class="sub">A few illustrative pairs. Output is shortened and differs on every build.</p>
+  </div>
+  <div class="ex">
+    <div class="win reveal">
+      <div class="wh"><i class="dt r"></i><i class="dt y"></i><i class="dt g"></i><span>snippet-01.lua</span></div>
+      <h3>Greeting a player</h3>
+      <p class="sub2">Plain Lua in, protected Lua out.</p>
+      <div class="io"><i></i>SOURCE</div>
+      <pre class="xc"><span class="k">local</span> plr = game.Players.LocalPlayer
+<span class="f">print</span>(<span class="s">"Hello, "</span> .. plr.Name)</pre>
+      <div class="io out"><i></i>RESULT</div>
+      <pre class="xc out">return(function(a,...)local b=a[1]
+local c=a[2]for d=1,#b do c=c..
+string.char(bit32.bxor(b[d],a[3]))
+end return loadstring(c)(...)end)({...},...)</pre>
+      <div class="note">ILLUSTRATIVE EXAMPLE</div>
+    </div>
+    <div class="win reveal d1">
+      <div class="wh"><i class="dt r"></i><i class="dt y"></i><i class="dt g"></i><span>snippet-02.lua</span></div>
+      <h3>Creating a part</h3>
+      <p class="sub2">The same script runs, the source stays hidden.</p>
+      <div class="io"><i></i>SOURCE</div>
+      <pre class="xc"><span class="k">local</span> part = Instance.new(<span class="s">"Part"</span>)
+part.Anchored = <span class="k">true</span>
+part.Parent = workspace
+<span class="f">print</span>(part.ClassName)</pre>
+      <div class="io out"><i></i>RESULT</div>
+      <pre class="xc out">return(function(...)local a={[1]=...}
+local b,c=a[1],a[2]for d=1,#b do
+c=c..string.char(bit32.bxor(b[d],a[3]))end
+return loadstring(c)(...)end)(...)</pre>
+      <div class="note">ILLUSTRATIVE EXAMPLE</div>
+    </div>
+    <div class="win reveal d2">
+      <div class="wh"><i class="dt r"></i><i class="dt y"></i><i class="dt g"></i><span>snippet-03.lua</span></div>
+      <h3>Small helper function</h3>
+      <p class="sub2">Functions and strings are carried over intact.</p>
+      <div class="io"><i></i>SOURCE</div>
+      <pre class="xc"><span class="k">local function</span> greet(name)
+  <span class="k">return</span> <span class="s">"Hi, "</span> .. name .. <span class="s">"!"</span>
+<span class="k">end</span>
+<span class="f">print</span>(greet(<span class="s">"Roblox"</span>))</pre>
+      <div class="io out"><i></i>RESULT</div>
+      <pre class="xc out">return(function(a,...)local b={...}local c={}
+for d=1,#b do c[d]=bit32.bxor(b[d],a[1])end
+return loadstring(string.char(table.unpack(c)))(...)end)({...},...)</pre>
+      <div class="note">ILLUSTRATIVE EXAMPLE</div>
+    </div>
+  </div>
+</section>
 <section class="community" id="community">
   <div class="cbox reveal">
     <div class="lab">02 / COMMUNITY</div>
@@ -176,10 +265,105 @@ footer{position:relative;z-index:1;padding:56px 40px 30px;border-top:1px solid v
     <a class="btn btn-primary" href="https://discord.gg/GjnJDFNjKS" target="_blank" rel="noopener noreferrer">Join the Discord <span>↗</span></a>
   </div>
 </section>
+
+<div class="legal" id="legal" role="dialog" aria-modal="true" aria-labelledby="ltitle" aria-hidden="true">
+  <div class="lbox">
+    <div class="lh"><h2 id="ltitle">Legal</h2><button class="lclose" type="button" aria-label="Close">✕</button></div>
+    <div class="ltabs" role="tablist">
+      <button class="ltab on" type="button" role="tab" data-tab="privacy" aria-selected="true">Privacy Policy</button>
+      <button class="ltab" type="button" role="tab" data-tab="terms" aria-selected="false">Terms of Service</button>
+      <button class="ltab" type="button" role="tab" data-tab="use" aria-selected="false">Acceptable Use</button>
+    </div>
+    <div class="lbody">
+      <article data-doc="privacy">
+        <div class="upd">LAST UPDATED · 20 DECEMBER 2026</div>
+        <h3>1. Who we are</h3>
+        <p>Wisfuscator is an independent Discord bot and website that offers Lua script obfuscation. This policy explains what information the bot and this website handle, why we handle it, and what choices you have.</p>
+        <h3>2. Information we process</h3>
+        <ul>
+          <li>Discord account basics: user ID, username and display name.</li>
+          <li>Discord server and channel IDs where the bot is used, so it can answer in the right place.</li>
+          <li>The script file or text you send for obfuscation, and the result the bot returns.</li>
+          <li>Command usage and operational logs: timestamps, command names, error messages and basic technical details.</li>
+          <li>Messages you send to our support or Discord community, only to help you.</li>
+        </ul>
+        <h3>3. How we use it</h3>
+        <ul>
+          <li>To run the obfuscation service and deliver the result back to you.</li>
+          <li>To keep the service stable, prevent abuse and apply rate limits.</li>
+          <li>To answer support requests and fix problems.</li>
+        </ul>
+        <p>We do not sell your information. We do not use your scripts for advertising or publish them.</p>
+        <h3>4. Scripts you submit</h3>
+        <p>Scripts are processed to produce the obfuscated result and are not kept as a permanent library. The result is sent back through Discord, so it stays in your Discord messages under Discord's own retention rules. Do not send scripts that contain secrets, passwords, API keys or other sensitive data.</p>
+        <h3>5. Retention</h3>
+        <p>Operational logs are kept for a limited time, normally no longer than 30 days, unless needed longer to investigate abuse or comply with the law. Abuse records such as rate limit strikes may be kept while they are relevant.</p>
+        <h3>6. Sharing</h3>
+        <p>We share information only with the providers needed to run the service, such as Discord and our server hosting provider, and only as needed for the service. We may disclose information if the law requires it or to protect the service and its users.</p>
+        <h3>7. Security</h3>
+        <p>We use reasonable technical and organisational measures to protect information. No online service is completely secure, so please avoid sending sensitive material.</p>
+        <h3>8. Your choices</h3>
+        <p>You can ask us to access, correct or delete information linked to your Discord account. Contact us on the Discord server and we will respond within a reasonable time. Removing the bot from a server stops its access to that server.</p>
+        <h3>9. Cookies and this website</h3>
+        <p>This website does not set advertising or analytics cookies. It loads web fonts from Google Fonts, which may receive your IP address as part of serving the font. See Google's privacy policy for details.</p>
+        <h3>10. Children</h3>
+        <p>The service is not directed to children under the minimum age required by Discord's Terms of Service. If you are under that age, do not use the bot.</p>
+        <h3>11. Changes</h3>
+        <p>We may update this policy. The date at the top shows the latest version. Significant changes will be announced on the Discord server.</p>
+        <h3>12. Contact</h3>
+        <p>Questions about privacy can be sent through our <a href="https://discord.gg/GjnJDFNjKS" target="_blank" rel="noopener noreferrer">Discord server</a>.</p>
+      </article>
+      <article data-doc="terms" hidden>
+        <div class="upd">LAST UPDATED · 20 DECEMBER 2026</div>
+        <h3>1. Acceptance</h3>
+        <p>By adding or using the Wisfuscator bot, or using this website, you agree to these Terms. If you do not agree, do not use the service.</p>
+        <h3>2. The service</h3>
+        <p>Wisfuscator takes Lua code you provide and returns an obfuscated version of it through Discord. The service is provided as is, with no guarantee of availability, accuracy, or fitness for a particular purpose.</p>
+        <h3>3. Eligibility</h3>
+        <p>You must meet the minimum age required by Discord's Terms of Service and be allowed to use Discord in your location.</p>
+        <h3>4. Your content</h3>
+        <p>You keep ownership of the scripts you submit. You give us permission to process your script only to produce the obfuscated result and operate the service. You confirm you own the script or have permission to use it.</p>
+        <h3>5. Acceptable use</h3>
+        <p>You agree not to use the service for anything unlawful or harmful, and to follow the Acceptable Use rules listed in the tab beside this document.</p>
+        <h3>6. Availability and changes</h3>
+        <p>We may change, suspend or discontinue any part of the service at any time. Features and limits may change.</p>
+        <h3>7. Termination</h3>
+        <p>We may block or limit access if these Terms or the Acceptable Use rules are broken, or to protect the service and its users.</p>
+        <h3>8. Third-party services</h3>
+        <p>The service runs on Discord and other third-party infrastructure. Those services have their own terms and privacy policies, and we are not responsible for them.</p>
+        <h3>9. Disclaimer and liability</h3>
+        <p>To the maximum extent allowed by law, the service is provided without warranties, and we are not liable for indirect or consequential losses, lost data, or losses caused by reliance on the service. Nothing in these Terms limits rights you have under mandatory consumer law.</p>
+        <h3>10. Changes to these Terms</h3>
+        <p>We may update these Terms. The date at the top shows the latest version. Continued use after a change means you accept the updated Terms.</p>
+        <h3>11. Contact</h3>
+        <p>Questions about these Terms can be sent through our <a href="https://discord.gg/GjnJDFNjKS" target="_blank" rel="noopener noreferrer">Discord server</a>.</p>
+      </article>
+      <article data-doc="use" hidden>
+        <div class="upd">LAST UPDATED · 20 DECEMBER 2026</div>
+        <h3>Allowed</h3>
+        <ul>
+          <li>Protecting scripts you wrote or have permission to use.</li>
+          <li>Using the bot in servers where you have permission to do so.</li>
+          <li>Trying the bot with test scripts and reporting bugs to us.</li>
+        </ul>
+        <h3>Not allowed</h3>
+        <ul>
+          <li>Uploading malware, spyware, token grabbers, stealers or code meant to harm other users.</li>
+          <li>Scripts that violate the rules of the platform where you run them.</li>
+          <li>Uploading content you do not have the right to process.</li>
+          <li>Attacking, overloading, reverse engineering or abusing the bot, or bypassing rate limits and access controls.</li>
+          <li>Automated spam or using multiple accounts to get around limits.</li>
+        </ul>
+        <h3>Enforcement</h3>
+        <p>Breaking these rules can lead to blocked access or removal from the community. We may report serious violations to the relevant platform.</p>
+      </article>
+    </div>
+  </div>
+</div>
 <footer><div class="fi">
   <a href="#top" class="logo"><div class="logo-mark">W</div><span>wisfuscator</span></a>
-  <div class="fl"><a href="#features">About</a><a href="https://discord.gg/GjnJDFNjKS" target="_blank" rel="noopener noreferrer">Discord ↗</a></div>
-  <div class="fc">© 2026 Wisfuscator · Lua obfuscation · Discord</div>
+  <div class="fl"><a href="#features">About</a><a href="#examples">Examples</a><a href="#privacy" data-legal="privacy">Privacy</a><a href="#terms" data-legal="terms">Terms</a><a href="https://discord.gg/GjnJDFNjKS" target="_blank" rel="noopener noreferrer">Discord ↗</a></div>
+  <div class="fc">© 2026 Wisfuscator · Lua obfuscation · Discord<br><span style="display:inline-block;margin-top:6px">Independent project. Not affiliated with or endorsed by Roblox Corporation or Discord Inc.</span></div>
 </div></footer>
 <script>
 const $=s=>document.querySelector(s),RM=matchMedia("(prefers-reduced-motion:reduce)").matches,G="!<>-_\\/[]{}=+*^?#0123456789abcdef";
@@ -269,6 +453,30 @@ let vis=true;if("IntersectionObserver"in window)new IntersectionObserver(e=>vis=
   code.innerHTML=hl(SRC);await sleep(1100);
   fn.textContent="obfuscating...";pb.style.transition="width 1.8s linear";pb.style.width="100%";
   await scr(code,OUT,1800);fn.textContent="obfuscated.lua";await sleep(3400)}
+})();
+
+/* ---------- Legal overlay ---------- */
+(function(){
+ const ov=$("#legal"),box=ov&&ov.querySelector(".lbox"),tabs=[...ov.querySelectorAll(".ltab")],docs=[...ov.querySelectorAll("[data-doc]")];
+ if(!ov)return;
+ let last=null;
+ function show(name){
+  tabs.forEach(t=>{const on=t.dataset.tab===name;t.classList.toggle("on",on);t.setAttribute("aria-selected",on?"true":"false")});
+  docs.forEach(d=>{d.hidden=d.dataset.doc!==name});
+  ov.querySelector(".lbody").scrollTop=0;
+ }
+ function open(name){
+  show(name);ov.classList.add("open");ov.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+  const c=ov.querySelector(".lclose");if(c)c.focus({preventScroll:true});
+ }
+ function close(){ov.classList.remove("open");ov.setAttribute("aria-hidden","true");document.body.style.overflow="";if(last)last.focus({preventScroll:true})}
+ document.querySelectorAll("[data-legal]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();last=a;open(a.dataset.legal);history.replaceState(null,"","#"+a.dataset.legal)}));
+ tabs.forEach(t=>t.addEventListener("click",()=>show(t.dataset.tab)));
+ ov.querySelector(".lclose").addEventListener("click",close);
+ ov.addEventListener("click",e=>{if(e.target===ov)close()});
+ addEventListener("keydown",e=>{if(e.key==="Escape"&&ov.classList.contains("open"))close()});
+ ov.querySelectorAll(".ltab").forEach(t=>t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const i=tabs.indexOf(t),n=tabs[(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length];n.focus();show(n.dataset.tab)}}));
+ const h=(location.hash||"").slice(1);if(h==="privacy"||h==="terms"||h==="use")open(h);
 })();
 </script>
 </body>
