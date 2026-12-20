@@ -42,13 +42,13 @@ nav.scrolled{padding:12px 40px;background:rgba(6,9,16,.92)}
 .btn span{transition:transform .25s}.btn:hover span{transform:translate(3px,-3px)}.btn-ghost:hover span{transform:translateY(4px)}
 section{position:relative;z-index:1}
 .hero{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:120px 20px 80px}
-.hero-content{text-align:center;max-width:900px}
+.hero-content{text-align:center;max-width:900px;width:100%;min-width:0}
 .tag{display:inline-flex;align-items:center;gap:10px;padding:7px 18px;border:1px solid rgba(195,210,228,.25);border-radius:30px;font-size:12px;font-weight:700;letter-spacing:3px;color:var(--mut);margin-bottom:26px;background:rgba(6,9,16,.55);backdrop-filter:blur(6px)}
 .live{width:7px;height:7px;border-radius:50%;background:var(--sun);box-shadow:0 0 10px var(--sun);animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
-.hero h1{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:800;font-size:clamp(52px,12vw,120px);line-height:1.05;letter-spacing:-3px;margin-bottom:22px;background:linear-gradient(100deg,#8d9db3 0%,#fff 22%,var(--ink) 40%,var(--sun) 52%,#fff 66%,#8d9db3 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite,focus 1.4s ease-out both;white-space:nowrap}
+.hero h1{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:800;font-size:clamp(40px,10.5vw,120px);line-height:1.05;letter-spacing:-2px;max-width:100%;margin-bottom:22px;background:linear-gradient(100deg,#8d9db3 0%,#fff 22%,var(--ink) 40%,var(--sun) 52%,#fff 66%,#8d9db3 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite,focus 1.4s ease-out both;white-space:nowrap}
 @keyframes sheen{from{background-position:100% 0}to{background-position:-160% 0}}
-@keyframes focus{from{filter:blur(14px);opacity:0;letter-spacing:12px}to{filter:blur(0);opacity:1;letter-spacing:-3px}}
+@keyframes focus{from{filter:blur(14px);opacity:0}to{filter:blur(0);opacity:1}}
 .c{display:inline-block;text-align:center}
 .hero p{font-size:clamp(16px,1.8vw,20px);color:#b8c4d3;max-width:620px;margin:0 auto 40px}
 .hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
@@ -105,7 +105,7 @@ footer{position:relative;z-index:1;padding:56px 40px 30px;border-top:1px solid v
 .reveal.visible{opacity:1;transform:none;filter:none}
 .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
 @media(max-width:900px){.two{grid-template-columns:1fr}}
-@media(max-width:768px){nav,nav.scrolled{padding:12px 20px}.nav-links a:not(.nav-cta){display:none}.sec{padding:80px 20px}.hero h1{letter-spacing:-2px}.mt span{font-size:20px}footer{padding:45px 20px 25px}.fi{justify-content:center;text-align:center}.fl{justify-content:center}}
+@media(max-width:768px){nav,nav.scrolled{padding:12px 20px}.nav-links a:not(.nav-cta){display:none}.sec{padding:80px 20px}.mt span{font-size:20px}footer{padding:45px 20px 25px}.fi{justify-content:center;text-align:center}.fl{justify-content:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none;filter:none}}
 </style>
 </head>
@@ -201,7 +201,7 @@ function frame(t){
   x.globalAlpha=1;x.strokeStyle=g;x.lineWidth=1.4;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-s.vx*9,s.y-s.vy*9);x.stroke()}
  const k=Math.max(0,1-sy/(H*.85));
  if(k>0){
-  const sc=Math.min(W/700,1.3),cx=W/2-mx*10,cy=baseCy-sy*.55-my*8,tilt=.56+my*.05,R=-.18,cR=Math.cos(R),sR=Math.sin(R);
+  const sc=Math.min(W/700,1.3),cx=W/2-mx*10,hr=T.getBoundingClientRect(),cy=hr.top+hr.height/2+sy*.45-my*8,tilt=.56+my*.05,R=-.18,cR=Math.cos(R),sR=Math.sin(R);
   const pt=(a,o)=>{const lx=Math.cos(a)*o,ly=Math.sin(a)*o*tilt;return[cx+lx*cR-ly*sR,cy+lx*sR+ly*cR]};
   x.globalAlpha=k;x.lineWidth=1;
   P.forEach((p,i)=>{x.beginPath();x.ellipse(cx,cy,p.o*sc,p.o*sc*tilt,R,0,6.283);x.strokeStyle="rgba(174,190,210,"+(.1+.05*Math.sin(t*.0008+i))+")";x.stroke()});
