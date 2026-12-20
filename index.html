@@ -116,7 +116,7 @@ footer{position:relative;z-index:1;padding:56px 40px 30px;border-top:1px solid v
 .st .card{text-align:center;padding:30px 22px}
 @media(max-width:768px){.steps{grid-template-columns:1fr;padding:0 0 0 54px;gap:18px}.steps::before{top:0;bottom:0;left:17px;right:auto;width:2px;height:auto;background:linear-gradient(var(--blue),var(--sun),var(--blue))}.st b{top:50%;left:-54px;margin:-17px 0 0 0}.st .card{text-align:left}}
 @media(max-width:900px){.two{grid-template-columns:1fr}}
-@media(max-width:768px){nav,nav.scrolled{padding:12px 20px}.nav-links a:not(.nav-cta){display:none}.sec{padding:80px 20px}.mt span{font-size:20px}footer{padding:45px 20px 25px}.fi{justify-content:center;text-align:center}.fl{justify-content:center}}
+@media(max-width:768px){nav,nav.scrolled{padding:12px 20px}.nav-links a:not(.nav-cta){display:none}.sec{padding:80px 20px}.mt span{font-size:20px}footer{padding:45px 20px 25px}.fi{justify-content:center;text-align:center}.fl{justify-content:center;gap:14px;font-size:13px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none;filter:none}}
 
 .ex{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -411,11 +411,11 @@ return setmetatable({[17]=game,pZar={8118,35309,32884,59963,4775,3835,1195,4765,
 <footer><div class="fi">
   <a href="#top" class="logo"><div class="logo-mark"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
-<radialGradient id="lgGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7ff0f2" stop-opacity=".95"/><stop offset="45%" stop-color="#2f9aa8" stop-opacity=".55"/><stop offset="100%" stop-color="#0d2b3a" stop-opacity="0"/></radialGradient>
-<radialGradient id="lgBg" cx="42%" cy="34%" r="75%"><stop offset="0%" stop-color="#0b1026"/><stop offset="100%" stop-color="#05070f"/></radialGradient>
-<linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2ead9"/><stop offset="100%" stop-color="#cfc8ba"/></linearGradient>
+<radialGradient id="fgGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7ff0f2" stop-opacity=".95"/><stop offset="45%" stop-color="#2f9aa8" stop-opacity=".55"/><stop offset="100%" stop-color="#0d2b3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="fgBg" cx="42%" cy="34%" r="75%"><stop offset="0%" stop-color="#0b1026"/><stop offset="100%" stop-color="#05070f"/></radialGradient>
+<linearGradient id="fgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2ead9"/><stop offset="100%" stop-color="#cfc8ba"/></linearGradient>
 </defs>
-<circle cx="60" cy="60" r="59" fill="url(#lgBg)"/>
+<circle cx="60" cy="60" r="59" fill="url(#fgBg)"/>
 <circle cx="60" cy="60" r="56" fill="none" stroke="#2b2c63" stroke-width="2.4"/>
 <circle cx="60" cy="60" r="51.5" fill="none" stroke="#1b2350" stroke-width="1"/>
 <g fill="none" stroke="#2a3566" stroke-width="1.1" opacity=".85">
@@ -429,10 +429,10 @@ return setmetatable({[17]=game,pZar={8118,35309,32884,59963,4775,3835,1195,4765,
 <circle cx="29" cy="80" r="1.5"/>
 <circle cx="84" cy="92" r="1.8"/>
 </g>
-<circle cx="92" cy="36" r="13" fill="url(#lgGlow)"/>
+<circle cx="92" cy="36" r="13" fill="url(#fgGlow)"/>
 <circle cx="92" cy="36" r="5.4" fill="#63e6ea"/>
 <circle cx="92" cy="36" r="2.2" fill="#e6ffff"/>
-<text x="58" y="82" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="76" fill="url(#lgW)">W</text>
+<text x="58" y="82" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="76" fill="url(#fgW)">W</text>
 <rect x="50" y="96" width="20" height="2.8" rx="1.4" fill="#c8b17c"/>
 </svg></div><span>wisfuscator</span></a>
   <div class="fl"><a href="#features">About</a><a href="#examples">Examples</a><a href="#privacy" data-legal="privacy">Privacy</a><a href="#terms" data-legal="terms">Terms</a><a href="https://discord.gg/GjnJDFNjKS" target="_blank" rel="noopener noreferrer">Discord ↗</a></div>
