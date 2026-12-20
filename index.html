@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b11">
+<title>Wisfuscator — Lua Obfuscation</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Segoe UI",system-ui,sans-serif;background:#080b11;color:#fff;overflow-x:hidden;line-height:1.6}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.72}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 40px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,11,17,.72);backdrop-filter:blur(14px);border-bottom:1px solid rgba(195,210,228,.12);transition:all .3s}
+nav.scrolled{padding:12px 40px;background:rgba(8,11,17,.94)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:1px}
+.logo-mark{width:32px;height:32px;border-radius:50%;background:#dce5ef;color:#17202b;display:grid;place-items:center;font-family:Georgia,serif;font-size:18px;font-weight:900}
+.logo-text{color:#dce5ef}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{font-size:14px;font-weight:500;color:#b3bfce;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-cta,.btn-primary{padding:10px 22px;background:#dce5ef;border-radius:30px;font-size:14px;font-weight:700;color:#17202b!important;transition:transform .2s,background .2s}
+.nav-cta:hover,.btn-primary:hover{transform:translateY(-2px);background:#fff}
+section{position:relative;z-index:1}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 20px 80px}
+.hero-content{text-align:center;max-width:900px;z-index:2}
+.hero-tag{display:inline-block;padding:6px 16px;border:1px solid rgba(195,210,228,.25);border-radius:30px;font-size:12px;font-weight:600;letter-spacing:3px;color:#a9b8ca;margin-bottom:24px;background:rgba(195,210,228,.05)}
+.hero h1{font-size:clamp(42px,7vw,88px);font-weight:900;line-height:1.05;letter-spacing:-2px;margin-bottom:24px}
+.hero h1 em{font-style:italic;color:#dce5ef}
+.hero h1 .grad,.section-title .grad,.output-text h2 .grad,.community-box h2 .grad{color:#dce5ef}
+.hero p{font-size:clamp(16px,1.8vw,20px);color:#b3bfce;max-width:640px;margin:0 auto 40px;opacity:.9}
+.hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn{padding:16px 32px;border-radius:40px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:10px;transition:all .25s;letter-spacing:.3px}
+.btn-primary{box-shadow:none}
+.btn-primary:hover{transform:translateY(-3px)}
+.btn-ghost{background:rgba(255,255,255,.04);border:1px solid rgba(195,210,228,.25);color:#fff;backdrop-filter:blur(10px)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(195,210,228,.5);transform:translateY(-3px)}
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;letter-spacing:3px;color:#a9b8ca;opacity:.6;animation:bounce 2s ease-in-out infinite}
+.scroll-hint .arrow{width:20px;height:20px;border-right:1.5px solid #a9b8ca;border-bottom:1.5px solid #a9b8ca;transform:rotate(45deg)}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(10px)}}
+.marquee{position:relative;z-index:1;padding:20px 0;border-top:1px solid rgba(195,210,228,.15);border-bottom:1px solid rgba(195,210,228,.15);background:rgba(14,19,28,.7);overflow:hidden}
+.marquee-track{display:flex;gap:60px;animation:marquee 30s linear infinite;white-space:nowrap;width:max-content}
+.marquee-track span{font-size:14px;font-weight:700;letter-spacing:4px;color:#a9b8ca;display:flex;align-items:center;gap:60px}
+.marquee-track span:after{content:"✳";color:#a9b8ca}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.section{padding:120px 40px;max-width:1280px;margin:0 auto}
+.section-head{text-align:center;margin-bottom:80px}
+.section-label{display:inline-block;font-size:12px;font-weight:700;letter-spacing:4px;color:#a9b8ca;margin-bottom:16px}
+.section-title{font-size:clamp(32px,4.5vw,56px);font-weight:900;letter-spacing:-1px;line-height:1.1;margin-bottom:20px}
+.section-sub{font-size:18px;color:#b3bfce;max-width:600px;margin:0 auto;opacity:.85}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.feature-card,.step-card{position:relative;padding:40px 32px;background:rgba(14,19,28,.82);border:1px solid rgba(195,210,228,.13);border-radius:20px;backdrop-filter:blur(8px);transition:all .3s;overflow:hidden}
+.feature-card:before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(195,210,228,.6),transparent);opacity:0;transition:opacity .3s}
+.feature-card:hover,.step-card:hover{transform:translateY(-8px);border-color:rgba(195,210,228,.3);background:rgba(20,27,38,.92)}
+.feature-card:hover:before{opacity:1}
+.feature-num,.step-num{font-size:13px;font-weight:700;color:#a9b8ca;letter-spacing:2px;margin-bottom:24px}
+.feature-icon{width:56px;height:56px;border-radius:14px;background:rgba(195,210,228,.07);border:1px solid rgba(195,210,228,.18);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:24px;color:#dce5ef}
+.feature-card h3{font-size:22px;font-weight:800;margin-bottom:12px}
+.feature-card p,.step-card p{font-size:15px;color:#b3bfce;opacity:.85;line-height:1.6}
+.output-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center}
+.output-text h2{font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1.1;margin-bottom:20px;letter-spacing:-1px}
+.output-text p{font-size:17px;color:#b3bfce;opacity:.9;margin-bottom:28px}
+.output-stats{display:flex;gap:32px;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column}
+.stat-num{font-size:32px;font-weight:900;color:#dce5ef}
+.stat-label{font-size:12px;color:#b3bfce;letter-spacing:2px;text-transform:uppercase;opacity:.7}
+.code-block{position:relative;background:rgba(14,19,28,.82);border:1px solid rgba(195,210,228,.13);border-radius:16px;overflow:hidden;backdrop-filter:blur(8px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.code-header{display:flex;align-items:center;gap:8px;padding:14px 20px;border-bottom:1px solid rgba(195,210,228,.15);background:rgba(0,0,0,.3)}
+.dot{width:12px;height:12px;border-radius:50%}.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.code-filename{margin-left:12px;font-size:13px;color:#b3bfce;font-family:"SF Mono","Fira Code",monospace}
+.code-body{padding:24px;font-family:"SF Mono","Fira Code",monospace;font-size:14px;line-height:1.7;color:#b3bfce;overflow-x:auto}
+.comment{color:#7d8794;font-style:italic}.keyword{color:#c4a7ed}.string{color:#9ed6ae}.num{color:#e9c477}.func{color:#91bce8}
+.community{text-align:center;padding:140px 40px;position:relative;z-index:1}
+.community-box{max-width:800px;margin:0 auto;padding:80px 40px;background:rgba(14,19,28,.82);border:1px solid rgba(195,210,228,.16);border-radius:32px;backdrop-filter:blur(8px);position:relative;overflow:hidden}
+.community-box h2{font-size:clamp(32px,4.5vw,52px);font-weight:900;margin-bottom:16px;letter-spacing:-1px}
+.community-box p{font-size:18px;color:#b3bfce;opacity:.9;margin:0 auto 36px;max-width:500px}
+footer{position:relative;z-index:1;padding:60px 40px 30px;border-top:1px solid rgba(195,210,228,.15);background:rgba(8,11,17,.88);backdrop-filter:blur(12px)}
+.footer-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.footer-links{display:flex;gap:28px;font-size:14px;color:#b3bfce;opacity:.8}
+.footer-links a:hover{opacity:1;color:#fff}
+.footer-copy{font-size:13px;color:#b3bfce;opacity:.5}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}.reveal-delay-3{transition-delay:.3s}
+@media(max-width:900px){.output-wrap{grid-template-columns:1fr}}
+@media(max-width:768px){nav{padding:14px 20px}.nav-links{gap:16px}.nav-links a:not(.nav-cta){display:none}.section{padding:80px 20px}.hero{padding:100px 20px 60px}.output-stats{gap:20px}.community-box{padding:50px 24px}footer{padding:45px 20px 25px}.footer-inner{justify-content:center;text-align:center}.footer-links{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<nav id="nav">
+  <a href="#top" class="logo"><div class="logo-mark">W</div><span class="logo-text">wisfuscator</span></a>
+  <div class="nav-links">
+    <a href="#features">About</a><a href="#community">Community</a>
+    <a class="nav-cta" href="https://discord.gg/GjnJDFNjKS" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+  </div>
+</nav>
+<section class="hero" id="top">
+  <div class="hero-content">
+    <div class="hero-tag reveal">LUA OBFUSCATION PROJECT</div>
+    <h1 class="reveal reveal-delay-1"><em>Wisfuscator.</em></h1>
+    <p class="reveal reveal-delay-2">A project focused on Lua script obfuscation. Visit the Discord server for project information.</p>
+    <div class="hero-ctas reveal reveal-delay-3">
+      <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1557760879121137685" target="_blank" rel="noopener noreferrer">Add the bot <span>↗</span></a>
+      <a class="btn btn-ghost" href="#features">About the project <span>↓</span></a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>SCROLL</span><div class="arrow"></div></div>
+</section>
+<div class="marquee"><div class="marquee-track">
+  <span>WISFUSCATOR</span><span>LUA OBFUSCATION</span><span>WISFUSCATOR</span><span>LUA OBFUSCATION</span><span>WISFUSCATOR</span>
+  <span>WISFUSCATOR</span><span>LUA OBFUSCATION</span><span>WISFUSCATOR</span><span>LUA OBFUSCATION</span><span>WISFUSCATOR</span>
+</div></div>
+<section class="section" id="features">
+  <div class="section-head reveal">
+    <div class="section-label">01 / ABOUT</div>
+    <h2 class="section-title"><span class="grad">Lua script obfuscation.</span></h2>
+    <p class="section-sub">Wisfuscator is a project focused on Lua obfuscation.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal"><div class="feature-num">WISFUSCATOR</div><div class="feature-icon">W</div><h3>Discord bot</h3><p>Encrypt your Lua scripts with a Discord bot.</p></div>
+  </div>
+</section>
+
+<section class="community" id="community">
+  <div class="community-box reveal">
+    <div class="section-label">02 / COMMUNITY</div>
+    <h2>Join the <span class="grad">community.</span></h2>
+    <p>Visit the Wisfuscator Discord server.</p>
+    <a class="btn btn-primary" href="https://discord.gg/GjnJDFNjKS" target="_blank" rel="noopener noreferrer">Join the Discord <span>↗</span></a>
+  </div>
+</section>
+<footer><div class="footer-inner">
+  <a href="#top" class="logo"><div class="logo-mark">W</div><span class="logo-text">wisfuscator</span></a>
+  <div class="footer-links"><a href="#features">About</a><a href="https://discord.gg/GjnJDFNjKS" target="_blank" rel="noopener noreferrer">Discord ↗</a></div>
+  <div class="footer-copy">© 2026 Wisfuscator · Lua obfuscation · Discord</div>
+</div></footer>
+<script>
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+let width=0,height=0,pixelRatio=1,stars=[];
+function resizeCanvas(){
+  pixelRatio=Math.min(window.devicePixelRatio||1,2);
+  width=window.innerWidth;height=window.innerHeight;
+  canvas.width=width*pixelRatio;canvas.height=height*pixelRatio;
+  canvas.style.width=width+"px";canvas.style.height=height+"px";
+  ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
+  stars=Array.from({length:Math.min(190,Math.floor(width*height/6500))},()=>({
+    x:Math.random()*width,y:Math.random()*height,
+    radius:Math.random()*1.1+.25,alpha:Math.random()*.45+.2
+  }));
+}
+window.addEventListener("resize",resizeCanvas,{passive:true});
+resizeCanvas();
+const planets=[
+  {orbit:58,size:2.5,speed:.55,color:"#aeb8c4"},
+  {orbit:82,size:4,speed:.38,color:"#d9b18c"},
+  {orbit:111,size:4.4,speed:.29,color:"#7fa9cf"},
+  {orbit:143,size:3.4,speed:.22,color:"#bd806d"},
+  {orbit:190,size:12,speed:.12,color:"#c8aa83"},
+  {orbit:239,size:9,speed:.085,color:"#d0bd91"},
+  {orbit:286,size:7,speed:.06,color:"#8ebfc1"},
+  {orbit:331,size:7,speed:.045,color:"#7796c6"}
+];
+function drawSolarSystem(time){
+  ctx.clearRect(0,0,width,height);
+  for(const star of stars){
+    ctx.globalAlpha=star.alpha;ctx.fillStyle="#dce5ef";
+    ctx.beginPath();ctx.arc(star.x,star.y,star.radius,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  const scale=Math.min(width/760,height/680,1);
+  const cx=width*(width<700?.5:.72),cy=height*.52,tilt=.58;
+  planets.forEach((planet,index)=>{
+    const orbit=planet.orbit*scale;
+    ctx.beginPath();ctx.ellipse(cx,cy,orbit,orbit*tilt,-.18,0,Math.PI*2);
+    ctx.strokeStyle="rgba(174,190,210,.16)";ctx.lineWidth=1;ctx.stroke();
+    const angle=time*.00008*planet.speed*12+index*.92;
+    const px=cx+Math.cos(angle)*orbit,py=cy+Math.sin(angle)*orbit*tilt;
+    const radius=Math.max(planet.size*scale,index<4?1.5:3);
+    ctx.beginPath();ctx.arc(px,py,radius,0,Math.PI*2);ctx.fillStyle=planet.color;ctx.fill();
+    if(index===5){
+      ctx.beginPath();ctx.ellipse(px,py,radius*1.8,radius*.55,-.22,0,Math.PI*2);
+      ctx.strokeStyle="rgba(208,189,145,.55)";ctx.lineWidth=Math.max(1,scale*2);ctx.stroke();
+    }
+  });
+  const sunRadius=Math.max(15*scale,9);
+  const sunGlow=ctx.createRadialGradient(cx,cy,sunRadius*.25,cx,cy,sunRadius*3.4);
+  sunGlow.addColorStop(0,"rgba(238,190,116,.2)");sunGlow.addColorStop(1,"rgba(238,190,116,0)");
+  ctx.fillStyle=sunGlow;ctx.beginPath();ctx.arc(cx,cy,sunRadius*3.4,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(cx,cy,sunRadius,0,Math.PI*2);ctx.fillStyle="#e8bd7e";ctx.fill();
+  requestAnimationFrame(drawSolarSystem);
+}
+requestAnimationFrame(drawSolarSystem);
+const nav=document.getElementById("nav");
+window.addEventListener("scroll",()=>nav.classList.toggle("scrolled",window.scrollY>60),{passive:true});
+const reveals=document.querySelectorAll(".reveal");
+if("IntersectionObserver" in window){
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}
+    });
+  },{threshold:.15});
+  reveals.forEach(element=>observer.observe(element));
+}else{reveals.forEach(element=>element.classList.add("visible"));}
+</script>
+</body>
+</html>
