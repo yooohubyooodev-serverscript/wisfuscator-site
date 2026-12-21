@@ -174,6 +174,24 @@ body::after{content:"";position:fixed;inset:0;z-index:150;pointer-events:none;op
 .tl span{transition:transform .25s}.tl:hover span{transform:translate(3px,-3px)}
 .xc.real{max-height:10em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent)}
 @media(max-width:520px){.hero{padding:104px 20px 110px}.hero p{max-width:34ch}.tag{font-size:11px;letter-spacing:2.4px;padding:7px 14px}.btn{padding:15px 26px}}
+
+/* ---------- Website CTA ---------- */
+.cta-wrap{position:relative;z-index:2;padding:10px 20px 90px;display:flex;justify-content:center}
+.cta-card{position:relative;width:min(760px,100%);text-align:center;padding:46px 28px 50px;border-radius:28px;border:1px solid rgba(232,189,126,.28);background:radial-gradient(120% 140% at 50% 0%,rgba(232,189,126,.12),rgba(10,14,24,.72) 55%,rgba(6,9,16,.86));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden}
+.cta-card::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from var(--a),transparent 0deg,rgba(232,189,126,.22) 70deg,transparent 140deg,rgba(127,169,207,.18) 220deg,transparent 300deg);animation:rot 12s linear infinite;pointer-events:none;opacity:.7}
+.cta-card>*{position:relative}
+.cta-kicker{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--sun);font-weight:700;margin-bottom:14px}
+.cta-title{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:800;font-size:clamp(26px,4.4vw,42px);line-height:1.15;color:#fff;margin-bottom:10px}
+.cta-sub{color:var(--mut);font-size:15px;max-width:480px;margin:0 auto 28px}
+.cta-btn{position:relative;display:inline-flex;align-items:center;gap:14px;padding:20px 54px;border-radius:999px;font-weight:800;font-size:19px;letter-spacing:.02em;color:#17202b;background:linear-gradient(135deg,#fff7e6,var(--sun) 55%,#c98f4a);box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 14px 40px rgba(232,189,126,.32),0 0 70px rgba(232,189,126,.18);transition:transform .25s,box-shadow .25s;overflow:hidden}
+.cta-btn::before{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:sweep 3.2s ease-in-out infinite}
+.cta-btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 18px 50px rgba(232,189,126,.45),0 0 90px rgba(232,189,126,.3)}
+.cta-btn:active{transform:translateY(-1px) scale(.99)}
+.cta-btn span{display:inline-block;transition:transform .25s}
+.cta-btn:hover span{transform:translateX(5px)}
+.cta-note{margin-top:18px;font-size:12px;color:rgba(170,183,200,.75)}
+@media(max-width:768px){.cta-wrap{padding:0 16px 70px}.cta-card{padding:36px 20px 40px;border-radius:22px}.cta-btn{padding:17px 40px;font-size:17px}}
+@media(prefers-reduced-motion:reduce){.cta-card::before,.cta-btn::before{animation:none}}
 </style>
 </head>
 <body>
@@ -408,6 +426,15 @@ return setmetatable({[17]=game,pZar={8118,35309,32884,59963,4775,3835,1195,4765,
     </div>
   </div>
 </div>
+<section class="cta-wrap" id="website">
+  <div class="cta-card">
+    <div class="cta-kicker">No Discord needed</div>
+    <h2 class="cta-title">Or you could try through the website!</h2>
+    <p class="cta-sub">Open the Wisfuscator studio in your browser, paste your Lua or Luau, and protect it in one click.</p>
+    <a class="cta-btn" href="https://getwisfuscator.pntr.dev">Continue <span aria-hidden="true">→</span></a>
+    <div class="cta-note">getwisfuscator.pntr.dev · free to try</div>
+  </div>
+</section>
 <footer><div class="fi">
   <a href="#top" class="logo"><div class="logo-mark"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
