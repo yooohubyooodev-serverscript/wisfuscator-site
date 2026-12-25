@@ -192,6 +192,22 @@ body::after{content:"";position:fixed;inset:0;z-index:150;pointer-events:none;op
 .cta-note{margin-top:18px;font-size:12px;color:rgba(170,183,200,.75)}
 @media(max-width:768px){.cta-wrap{padding:0 16px 70px}.cta-card{padding:36px 20px 40px;border-radius:22px}.cta-btn{padding:17px 40px;font-size:17px}}
 @media(prefers-reduced-motion:reduce){.cta-card::before,.cta-btn::before{animation:none}}
+/* ---------- polish layer 2 ---------- */
+.hero-chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:30px 0 0}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;border:1px solid rgba(195,210,228,.16);background:rgba(10,14,24,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12.5px;font-weight:600;letter-spacing:.02em;color:#b8c4d3}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--sun);box-shadow:0 0 8px rgba(232,189,126,.85)}
+.card h3{letter-spacing:-.2px}
+.feat-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:11px}
+.feat-list li{display:flex;align-items:center;gap:10px;font-size:14px;color:#b8c4d3}
+.feat-list li::before{content:"\2713";width:18px;height:18px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(232,189,126,.45);background:rgba(232,189,126,.12);color:var(--sun);font-size:11px;line-height:1}
+.win,.ex .win{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s}
+.win:hover,.ex .win:hover{transform:translateY(-4px);border-color:rgba(232,189,126,.28);box-shadow:0 34px 80px rgba(0,0,0,.6),0 0 50px -14px rgba(232,189,126,.22)}
+.ex .win:hover .wh{background:rgba(0,0,0,.45)}
+.cbox{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cbox:hover{transform:translateY(-4px)}
+footer .fi{border-top:0}
+@media(max-width:520px){.hero-chips{margin-top:24px;gap:8px}.chip{font-size:11.5px;padding:6px 12px}}
+@media(prefers-reduced-motion:reduce){.win:hover,.ex .win:hover,.cbox:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -226,7 +242,7 @@ body::after{content:"";position:fixed;inset:0;z-index:150;pointer-events:none;op
 <rect x="50" y="96" width="20" height="2.8" rx="1.4" fill="#c8b17c"/>
 </svg></div><span>wisfuscator</span></a>
   <div class="nav-links">
-    <a href="#features">About</a><a href="#examples">Examples</a><a href="#community">Community</a>
+    <a href="#features">About</a><a href="#examples">Examples</a><a href="#community">Community</a><a href="#website">Website</a>
     <a class="nav-cta" href="https://discord.gg/GjnJDFNjKS" target="_blank" rel="noopener noreferrer">Discord <span>↗</span></a>
   </div>
 </nav>
@@ -239,6 +255,7 @@ body::after{content:"";position:fixed;inset:0;z-index:150;pointer-events:none;op
       <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1557760879121137685" target="_blank" rel="noopener noreferrer">Add the bot <span>↗</span></a>
       <a class="btn btn-ghost" href="#features">About the project <span>↓</span></a>
     </div>
+    <div class="hero-chips reveal d3"><span class="chip"><i></i>Lua &amp; Luau</span><span class="chip"><i></i>Discord bot</span><span class="chip"><i></i>Browser studio</span></div>
   </div>
   <div class="scroll-hint"><span>SCROLL</span><i></i></div>
 </section>
@@ -253,7 +270,7 @@ body::after{content:"";position:fixed;inset:0;z-index:150;pointer-events:none;op
     <p class="sub">Wisfuscator is a project focused on Lua obfuscation.</p>
   </div>
   <div class="two">
-    <div class="card reveal"><div class="ico"><i></i>W</div><div class="num">WISFUSCATOR</div><h3>Discord bot</h3><p>Encrypt your Lua scripts with a Discord bot.</p></div>
+    <div class="card reveal"><div class="ico"><i></i>W</div><div class="num">WISFUSCATOR</div><h3>Discord bot</h3><p>Encrypt your Lua scripts with a Discord bot.</p><ul class="feat-list"><li>Lua and Luau input</li><li>Every build is unique</li><li>Output stays on one line</li></ul></div>
     <div class="win reveal d2">
       <div class="wh"><i class="dt r"></i><i class="dt y"></i><i class="dt g"></i><span id="fn">source.lua</span></div>
       <div class="pb"><b id="pb"></b></div>
